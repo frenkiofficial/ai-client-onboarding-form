@@ -1,0 +1,183 @@
+<!-- Built by @frenkiofficial — https://github.com/frenkiofficial -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Onboarding — Start a Project</title>
+<meta name="description" content="A smart multi-step onboarding form for freelancers and agencies taking on a new client.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">OB</div>
+    <div>
+      <h1>Client Onboarding</h1>
+      <p>Tell us about your business — get a tailored quote in minutes.</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button type="button" class="btn btn-ghost" id="btnSample">Load sample client</button>
+    <button type="button" class="btn btn-ghost" id="btnClear">Clear form</button>
+  </div>
+</header>
+
+<main class="layout" id="wizardView">
+  <section class="card">
+    <div class="progress-wrap">
+      <div class="progress-labels">
+        <div class="progress-step" data-step="1"><span class="dot">1</span><span>Business</span></div>
+        <div class="progress-step" data-step="2"><span class="dot">2</span><span>Services</span></div>
+        <div class="progress-step" data-step="3"><span class="dot">3</span><span>Budget</span></div>
+        <div class="progress-step" data-step="4"><span class="dot">4</span><span>Review</span></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <form id="onboardingForm" class="form-card" novalidate>
+      <!-- STEP 1 -->
+      <div class="step-panel" data-step="1">
+        <h2>Your business</h2>
+        <p class="step-sub">A few basics so we know who we're working with.</p>
+        <div class="field">
+          <label for="businessName">Business name <span class="req">*</span></label>
+          <input type="text" id="businessName" placeholder="e.g. Oma Retta Store" autocomplete="organization">
+          <span class="error" id="err-businessName"></span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="industry">Industry <span class="req">*</span></label>
+            <select id="industry"><option value="">Select an industry…</option></select>
+            <span class="error" id="err-industry"></span>
+          </div>
+          <div class="field">
+            <label for="size">Team size</label>
+            <select id="size"><option value="">Select a size…</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="website">Website</label>
+          <input type="url" id="website" placeholder="https://yourbusiness.com" autocomplete="url">
+          <span class="error" id="err-website"></span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="contactName">Your name <span class="req">*</span></label>
+            <input type="text" id="contactName" placeholder="e.g. Retta Marlina" autocomplete="name">
+            <span class="error" id="err-contactName"></span>
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" placeholder="you@business.com" autocomplete="email">
+            <span class="error" id="err-email"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-panel" data-step="2">
+        <h2>What do you need?</h2>
+        <p class="step-sub">Pick the services you want. Prices are starting rates per month.</p>
+        <div class="service-grid" id="serviceGrid"></div>
+        <span class="error" id="err-services"></span>
+        <div class="field" style="margin-top:18px">
+          <label for="notes">Anything else we should know?</label>
+          <textarea id="notes" placeholder="Goals, current tools, what success looks like for you…"></textarea>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-panel" data-step="3">
+        <h2>Budget &amp; timeline</h2>
+        <p class="step-sub">This helps us scope the work realistically — no surprises later.</p>
+        <div class="field">
+          <label for="budget">Monthly budget <span class="req">*</span></label>
+          <select id="budget"><option value="">Select a budget range…</option></select>
+          <span class="error" id="err-budget"></span>
+        </div>
+        <div class="field">
+          <label for="startDate">Preferred start date <span class="req">*</span></label>
+          <input type="date" id="startDate">
+          <span class="error" id="err-startDate"></span>
+        </div>
+        <div class="field">
+          <label>How urgent is this? <span class="req">*</span></label>
+          <div class="radio-row" id="urgencyGroup"></div>
+          <span class="error" id="err-urgency"></span>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step-panel" data-step="4">
+        <h2>Review &amp; submit</h2>
+        <p class="step-sub">Check everything below. This is exactly what we'll receive.</p>
+        <div class="brief-block" style="border:none;padding-top:0;margin-top:0">
+          <h3>Your onboarding brief</h3>
+          <pre id="reviewBrief"></pre>
+        </div>
+        <p class="hint" style="font-size:13px;color:var(--ink-soft);margin-top:14px">
+          By submitting, you agree to be contacted about your project. No spam, no obligation.
+        </p>
+      </div>
+
+      <div class="wizard-nav">
+        <button type="button" class="btn btn-ghost" id="btnBack">← Back</button>
+        <span class="draft-note">Drafts save automatically on this device. <button type="button" class="btn-link" id="btnSaveDraft">Save draft now</button></span>
+        <button type="button" class="btn btn-primary" id="btnNext">Continue →</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Live summary sidebar -->
+  <aside class="card summary" aria-label="Live summary">
+    <h2>Your summary</h2>
+    <p class="sum-sub">Updates live as you fill in the form.</p>
+    <div class="sum-client" id="sumName">Your business</div>
+    <div class="sum-meta" id="sumIndustry">—</div>
+    <ul class="sum-services" id="sumServices"><li class="empty">No services selected yet</li></ul>
+    <div class="sum-total-row"><span>Estimated monthly total</span><strong id="sumTotal">$0/mo</strong></div>
+    <ul class="sum-facts">
+      <li><span>Budget</span><strong id="sumBudget">Not set</strong></li>
+      <li><span>Start date</span><strong id="sumStart">Not set</strong></li>
+      <li><span>Urgency</span><strong id="sumUrgency">Not set</strong></li>
+    </ul>
+    <div class="brief-block">
+      <h3>Onboarding brief preview</h3>
+      <pre id="briefPreview"></pre>
+    </div>
+  </aside>
+</main>
+
+<!-- Success screen -->
+<main class="layout hidden" id="successView" style="grid-template-columns:1fr;max-width:720px">
+  <section class="card success-card">
+    <div class="success-icon">✓</div>
+    <h2>You're onboard, <span id="successName">friend</span>!</h2>
+    <p>Thanks for sharing your details. We've received your onboarding brief and will get back to you within one business day.</p>
+    <div class="ref-code"><small>Your client reference</small><strong id="refCode">OB-2026-XXXX</strong></div>
+    <p class="success-total">Estimated monthly total: <strong id="successTotal">$0/month</strong></p>
+    <div class="success-brief">
+      <pre id="successBrief"></pre>
+    </div>
+    <div class="success-actions">
+      <button type="button" class="btn btn-primary" id="btnCopyBrief">Copy brief</button>
+      <button type="button" class="btn btn-ghost" id="btnNewForm">Start a new form</button>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<footer class="site-footer">
+  Built by <a href="https://github.com/frenkiofficial" target="_blank" rel="noopener">@frenkiofficial</a>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
